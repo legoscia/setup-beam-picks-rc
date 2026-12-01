@@ -1,0 +1,20 @@
+name: Reproduce setup-beam picking a release candidate
+
+on:
+  workflow_dispatch:
+
+jobs:
+  repro:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Erlang/Elixir
+        id: setup_beam
+        uses: erlef/setup-beam@v1
+        with:
+          otp-version: '> 0'
+          elixir-version: '> 0'
+      - name: Print Erlang and Elixir version
+        run: |
+          echo "Erlang/OTP version: ${{ steps.setup_beam.outputs.otp-version }}"
+          echo "Elixir version: ${{ steps.setup_beam.outputs.elixir-version }}"
+          elixir -v
